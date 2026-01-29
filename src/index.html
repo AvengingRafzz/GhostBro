@@ -1,0 +1,173 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta http-equiv="content-security-policy" content="script-src 'self' 'unsafe-inline'" />
+    <title>Screen and Audio Capture</title>
+    <style>
+        :root {
+            /* Backgrounds - dark blue theme with default 0.8 transparency */
+            --background-transparent: transparent;
+            --bg-primary: rgba(15, 23, 42, 0.8);
+            /* slate-900 */
+            --bg-secondary: rgba(30, 41, 59, 0.8);
+            /* slate-800 */
+            --bg-tertiary: rgba(51, 65, 85, 0.8);
+            /* slate-700 */
+            --bg-hover: rgba(71, 85, 105, 0.8);
+            /* slate-600 */
+
+            /* Text */
+            --text-color: #f1f5f9;
+            /* slate-100 */
+            --text-secondary: #cbd5e1;
+            /* slate-300 */
+            --text-muted: #64748b;
+            /* slate-500 */
+            --description-color: #cbd5e1;
+            --placeholder-color: #64748b;
+
+            /* Borders */
+            --border-color: rgba(51, 65, 85, 0.8);
+            /* slate-700 */
+            --border-subtle: rgba(51, 65, 85, 0.8);
+            --border-default: rgba(71, 85, 105, 0.8);
+            /* slate-600 */
+
+            /* Component backgrounds - dark blue theme with default 0.8 transparency */
+            --header-background: rgba(15, 23, 42, 0.8);
+            /* slate-900 */
+            --header-actions-color: #cbd5e1;
+            /* slate-300 */
+            --main-content-background: rgba(15, 23, 42, 0.8);
+            --button-background: transparent;
+            --button-border: rgba(51, 65, 85, 0.8);
+            /* slate-700 */
+            --icon-button-color: #cbd5e1;
+            /* slate-300 */
+            --hover-background: rgba(71, 85, 105, 0.8);
+            /* slate-600 */
+            --input-background: rgba(51, 65, 85, 0.8);
+            /* slate-700 */
+            --input-focus-background: rgba(51, 65, 85, 0.8);
+
+            /* Focus states - dark blue theme */
+            --focus-border-color: rgba(71, 85, 105, 0.8);
+            /* slate-600 */
+            --focus-box-shadow: transparent;
+
+            /* Scrollbar - dark blue theme */
+            --scrollbar-track: rgba(15, 23, 42, 0.8);
+            /* slate-900 */
+            --scrollbar-thumb: rgba(51, 65, 85, 0.8);
+            /* slate-700 */
+            --scrollbar-thumb-hover: rgba(71, 85, 105, 0.8);
+            /* slate-600 */
+            --scrollbar-background: rgba(15, 23, 42, 0.8);
+
+            /* Legacy/misc - dark blue theme */
+            --preview-video-background: rgba(15, 23, 42, 0.8);
+            /* slate-900 */
+            --preview-video-border: rgba(51, 65, 85, 0.8);
+            /* slate-700 */
+            --option-label-color: #f1f5f9;
+            /* slate-100 */
+            --screen-option-background: rgba(30, 41, 59, 0.8);
+            /* slate-800 */
+            --screen-option-hover-background: rgba(51, 65, 85, 0.8);
+            /* slate-700 */
+            --screen-option-selected-background: rgba(71, 85, 105, 0.8);
+            /* slate-600 */
+            --screen-option-text: #cbd5e1;
+            /* slate-300 */
+
+            /* Buttons */
+            --start-button-background: #ffffff;
+            --start-button-color: #1e1e1e;
+            --start-button-border: #ffffff;
+            --start-button-hover-background: #e0e0e0;
+            --start-button-hover-border: #e0e0e0;
+            --text-input-button-background: #ffffff;
+            --text-input-button-hover: #e0e0e0;
+
+            /* Links - neutral */
+            --link-color: #e5e5e5;
+            --key-background: #2d2d2d;
+
+            /* Status colors */
+            --success-color: #4ec9b0;
+            --warning-color: #dcdcaa;
+            --error-color: #f14c4c;
+            --danger-color: #f14c4c;
+
+            /* Layout-specific variables */
+            --header-padding: 8px 16px;
+            --header-font-size: 14px;
+            --header-gap: 8px;
+            --header-button-padding: 6px 12px;
+            --header-icon-padding: 6px;
+            --header-font-size-small: 12px;
+            --main-content-padding: 16px;
+            --main-content-margin-top: 1px;
+            --icon-size: 18px;
+            --border-radius: 3px;
+            --content-border-radius: 0;
+        }
+
+        /* Compact layout styles */
+        :root.compact-layout {
+            --header-padding: 6px 12px;
+            --header-font-size: 12px;
+            --header-gap: 6px;
+            --header-button-padding: 4px 8px;
+            --header-icon-padding: 4px;
+            --header-font-size-small: 10px;
+            --main-content-padding: 12px;
+            --main-content-margin-top: 1px;
+            --icon-size: 16px;
+            --border-radius: 3px;
+            --content-border-radius: 0;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        body {
+            font-family:
+                'Inter',
+                -apple-system,
+                BlinkMacSystemFont,
+                sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        ghostbro-app {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <script src="assets/marked-4.3.0.min.js"></script>
+    <script src="assets/highlight-11.9.0.min.js"></script>
+    <link rel="stylesheet" href="assets/highlight-vscode-dark.min.css" />
+    <script type="module" src="components/app/GhostBroApp.js"></script>
+
+    <ghostbro-app id="ghostBro"></ghostbro-app>
+    <script src="script.js"></script>
+    <script src="utils/renderer.js"></script>
+</body>
+
+</html>
