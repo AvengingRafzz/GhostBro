@@ -1,5 +1,3 @@
-<img width="1299" height="424" alt="cd (1)" src="https://github.com/user-attachments/assets/b25fff4d-043d-4f38-9985-f832ae0d0f6e" />
-
 ## GhostBro - Real-time AI Assistant
 
 GhostBro is a real-time AI assistant that provides contextual help during video calls, interviews, presentations, and meetings using screen capture and audio analysis.
@@ -23,13 +21,13 @@ GhostBro is a real-time AI assistant that provides contextual help during video 
 
 ## Setup
 
-1. **Get a Gemini API Key**: Visit [Google AI Studio](https://aistudio.google.com/apikey)
+1. **Get a Groq API Key**: Visit [Groq](https://console.groq.com/home)
 2. **Install Dependencies**: `npm install`
 3. **Run the App**: `npm start`
 
 ## Usage
 
-1. Enter your Gemini API key in the main window
+1. Enter your Groq API key in the main window
 2. Choose your profile and language in settings
 3. Click "Start Session" to begin
 4. Position the window using keyboard shortcuts
@@ -51,6 +49,6 @@ GhostBro is a real-time AI assistant that provides contextual help during video 
 ## Requirements
 
 - Electron-compatible OS (macOS, Windows, Linux)
-- Gemini API key
+- Groq API key
 - Screen recording permissions
 - Microphone/audio permissions
